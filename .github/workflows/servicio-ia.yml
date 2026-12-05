@@ -2,7 +2,7 @@
 #
 #   Pull request a dev o main -> tests + build + prueba de humo del contenedor (NO publica)
 #   Push a main (merge de dev) -> lo mismo y publica en GHCR: ghcr.io/<cuenta>/servicio-ia:sha-xxxxxxx y :latest
-#   Tag ep3                    -> lo mismo y publica ademas con el tag ep3 (el que usa el compose.yaml en la EC2).
+#   Tag ep3 o eft              -> lo mismo y publica ademas con ese tag (el que usa el compose.yaml en la EC2).
 #
 # EP3: el modelo ya NO se entrena ni viaja en esta imagen. La red vive en un endpoint de SageMaker, que se crea con los
 # scripts de sagemaker/ (reproducibles, desde CloudShell). Este servicio solo lo invoca con el rol de la EC2, asi que el
@@ -14,7 +14,7 @@ on:
     branches: [dev, main]
   push:
     branches: [main]
-    tags: [ep3]
+    tags: [ep3, eft]
   workflow_dispatch:
 
 permissions:
@@ -101,7 +101,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Publicar en GHCR (push a main o tag ep3)
+      - name: Publicar en GHCR (push a main o tag ep3 o eft)
         if: github.event_name != 'pull_request'
         env:
           TAGS: ${{ steps.meta.outputs.tags }}
