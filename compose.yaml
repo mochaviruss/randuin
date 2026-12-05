@@ -1,4 +1,4 @@
-# compose.yaml de EP3 · Randuin, Equipo 07. Corre en la EC2 del Learner Lab, con las imagenes :ep3 que publica el pipeline.
+# compose.yaml de la EFT · Randuin, Equipo 07. Corre en la EC2 del Learner Lab, con las imagenes :eft que publica el pipeline.
 #
 #   En la EC2 (una vez):   cp .env.example .env     y completar API_KEY, POSTGRES_PASSWORD y DOMINIO
 #   Para levantar:         docker compose pull && docker compose up -d        (o ./scripts/desplegar.sh)
@@ -47,7 +47,7 @@ services:
   # La puerta interna (Node, como en el L6). Enruta / al front, /api/decision al dominio y /api/ia a las 2 replicas.
   # Ya no publica puerto: solo caddy le habla.
   gateway:
-    image: ghcr.io/mochaviruss/gateway:${TAG:-ep3}
+    image: ghcr.io/mochaviruss/gateway:${TAG:-eft}
     environment:
       API_KEY: ${API_KEY:?Falta API_KEY, copia .env.example a .env y completalo}
       # Peticiones por minuto y por cliente a /api/*; pasado el limite, 429. Para la prueba de carga se sube (si no, se mediria el
@@ -64,7 +64,7 @@ services:
 
   # Pagina HTML con el formulario. Llama a /api/decision/... a traves del gateway.
   front:
-    image: ghcr.io/mochaviruss/front:${TAG:-ep3}
+    image: ghcr.io/mochaviruss/front:${TAG:-eft}
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
       interval: 10s
@@ -77,7 +77,7 @@ services:
   # Microservicio de dominio: la unica pieza que lee y escribe la base. Llama al modelo por el gateway.
   # Arranca cuando la base esta sana y la carga de datos termino bien.
   dominio:
-    image: ghcr.io/mochaviruss/dominio:${TAG:-ep3}
+    image: ghcr.io/mochaviruss/dominio:${TAG:-eft}
     environment:
       DB_URL: postgresql://${POSTGRES_USER:-randuin}:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-randuin}
       IA_URL: http://gateway:8080/api/ia
@@ -87,6 +87,8 @@ services:
       # el dominio responda. Con SageMaker serverless la invocacion tarda ~40 ms en caliente (p95 ~105 ms medido) y ~6 s en
       # frio, asi que una parte de las decisiones saldra por la reserva: se mide en la prueba de carga y se informa.
       IA_TIMEOUT_MS: ${IA_TIMEOUT_MS:-100}
+      CB_FALLAS: ${CB_FALLAS:-5}                  # cortacircuito hacia la IA: fallas seguidas que lo abren (0 = desactivado)
+      CB_ENFRIAMIENTO_S: ${CB_ENFRIAMIENTO_S:-10}  # segundos abierto antes de probar una llamada
       # Para publicar el pedido del resumen del LLM. El dominio NO depende de la cola para arrancar ni para decidir: si no
       # puede publicar, la prediccion responde igual y el resumen queda "degradado".
       RABBITMQ_URL: amqp://${RABBITMQ_USER:-randuin}:${RABBITMQ_PASSWORD:?Falta RABBITMQ_PASSWORD, copia .env.example a .env y completalo}@rabbitmq:5672/%2F
@@ -108,7 +110,7 @@ services:
   # Microservicio de IA: invoca el endpoint de SageMaker (la red 64-32) con el rol de la EC2 y calcula las razones.
   # Sin modelo dentro de la imagen. 2 replicas: el gateway las reparte.
   ia:
-    image: ghcr.io/mochaviruss/servicio-ia:${TAG:-ep3}
+    image: ghcr.io/mochaviruss/servicio-ia:${TAG:-eft}
     deploy:
       replicas: 2
     environment:
@@ -170,7 +172,7 @@ services:
   # ante el 429 y modo degradado) y entrega el texto al dominio. Sin clave de NVIDIA el sistema igual predice: el resumen
   # sale "degradado". La clave y el modelo llegan por el .env del servidor, nunca por el repositorio ni por la imagen.
   worker:
-    image: ghcr.io/mochaviruss/worker:${TAG:-ep3}
+    image: ghcr.io/mochaviruss/worker:${TAG:-eft}
     environment:
       RABBITMQ_URL: amqp://${RABBITMQ_USER:-randuin}:${RABBITMQ_PASSWORD:?Falta RABBITMQ_PASSWORD, copia .env.example a .env y completalo}@rabbitmq:5672/%2F
       URL_DOMINIO: http://dominio:8000
@@ -198,7 +200,7 @@ services:
   # Carga de datos: corre UNA vez (crea las tablas, inserta los CSV tratados sin duplicar) y termina con codigo 0.
   # No lleva healthcheck porque no queda corriendo: su senal es "terminado bien" (service_completed_successfully).
   carga-datos:
-    image: ghcr.io/mochaviruss/carga-datos:${TAG:-ep3}
+    image: ghcr.io/mochaviruss/carga-datos:${TAG:-eft}
     environment:
       DB_URL: postgresql://${POSTGRES_USER:-randuin}:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-randuin}
     depends_on:
