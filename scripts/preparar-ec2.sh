@@ -16,7 +16,7 @@ set -euo pipefail
 
 REPO="${REPO:-https://github.com/mochaviruss/randuin.git}"
 RAMA="${RAMA:-main}"
-TAG="${TAG:-latest}"                 # latest hasta que exista el tag ep3; despues, TAG=ep3
+TAG="${TAG:-latest}"                 # latest hasta que exista el tag eft; despues, TAG=eft
 CARPETA="$HOME/randuin"
 ENDPOINT="${ENDPOINT:-randuin-fraude}"
 
