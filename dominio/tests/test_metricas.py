@@ -122,6 +122,6 @@ def test_sin_respuesta_de_ia_la_version_sale_de_la_ultima_prediccion():
 
 def test_metricas_informa_el_estado_del_cortacircuito_de_la_ia(api):
     c, _, _ = api
-    circuito = c.get("/api/metricas", headers={"X-API-Key": CLAVE}).json()["circuito_ia"]
+    circuito = c.get("/api/metricas", headers=CLAVE).json()["circuito_ia"]
     assert circuito["estado"] in ("cerrado", "abierto", "semiabierto")
     assert {"fallas_seguidas", "umbral_fallas", "enfriamiento_s", "aperturas", "llamadas_evitadas"} <= set(circuito)
