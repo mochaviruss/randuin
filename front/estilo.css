@@ -71,7 +71,7 @@ input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-v
 .curl pre { background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; padding: 10px; overflow-x: auto; margin: 0 0 8px; white-space: pre; }
 
 /* ------------------------------------------------------------------------------------------------------------ pestañas */
-.pestanas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--tarjeta);
+.pestanas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--tarjeta);
             border-top: 1px solid var(--borde); padding-bottom: env(safe-area-inset-bottom); }
 .pestana { min-height: var(--alto-tab); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: none; border: 0;
            font: inherit; font-size: .78rem; font-weight: 600; color: var(--suave); cursor: pointer; }
@@ -139,6 +139,21 @@ input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-v
 .prioridad { font-weight: 800; }
 .item .detalle { color: var(--suave); font-size: .85rem; margin-bottom: 6px; overflow-wrap: anywhere; }
 .item .resumen { margin-top: 8px; }
+/* vista de metricas */
+/* Sin esto, el grafico de 24 columnas ensancha la tarjeta entera en el celular: el scroll horizontal tiene que quedar dentro de su caja. */
+.aplicacion, .panel, .tarjeta, .seccion { min-width: 0; }
+.dias { max-width: 100%; }
+.seccion { margin-top: 16px; }
+.piezas-detalle { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.piezas-detalle li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .875rem; color: var(--suave); }
+.piezas-detalle .pieza { font-size: .8rem; }
+.uso .dia { flex: 0 0 34px; }
+.uso .dia .col span { background: var(--acento); width: 18px; }
+.uso .dia b { font-size: .7rem; }
+.modelo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 6px 0 0; }
+.modelo div { background: var(--fondo); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.modelo dt { font-size: .72rem; color: var(--suave); text-transform: uppercase; letter-spacing: .03em; }
+.modelo dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 .pie { max-width: 1100px; margin: 0 auto; padding: 4px 16px 20px; color: var(--suave); font-size: .85rem; display: grid; gap: 4px; }
 
 /* ------------------------------------------------------------------------------- pantallas medianas y grandes (≥ 720 px) */

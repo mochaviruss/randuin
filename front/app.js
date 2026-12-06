@@ -72,6 +72,25 @@ function diaCorto(iso) {
   return `${dia}/${mes}`;
 }
 
+// "2026-11-22T14:00" -> "14" (la hora de una columna del grafico de uso)
+function horaCorta(iso) {
+  return String(iso).slice(11, 13);
+}
+
+// El estado de una pieza (el mismo vocabulario de /api/health) -> la clase de color de la pastilla
+function claseEstado(estado) {
+  if (estado === 'ok') return 'ok';
+  if (estado === 'sin datos') return 'nulo';
+  if (estado === 'degradado') return 'aviso';
+  return 'error';
+}
+
+// "2026-11-19T17:25:50" -> "19/11/2026 17:25". Si no hay fecha, un guion largo.
+function fechaHora(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || ''));
+  return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}` : '—';
+}
+
 function numero(n, decimales = 0) {
   return n === null || n === undefined ? '—' : Number(n).toLocaleString('es-CL', { maximumFractionDigits: decimales });
 }
@@ -93,7 +112,8 @@ function cuerpoDeFormulario(campos) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { DECISIONES, ORIGENES, infoDecision, mensajeError, armarCurl, infoResumen, porcentaje, diaCorto, numero, cuerpoDeFormulario };
+  module.exports = { DECISIONES, ORIGENES, infoDecision, mensajeError, armarCurl, infoResumen, porcentaje, diaCorto, numero, cuerpoDeFormulario,
+                     horaCorta, claseEstado, fechaHora };
 }
 
 // ------------------------------------------------------------------------------------------------------ parte del navegador
@@ -241,6 +261,7 @@ if (typeof document !== 'undefined') {
     const p = panelActivo();
     if (p === 'revision') cargarRevision();
     if (p === 'dashboard') cargarDashboard();
+    if (p === 'metricas') cargarVistaMetricas();
   }
   for (const boton of document.querySelectorAll('.pestana')) boton.addEventListener('click', () => mostrarPestana(boton.dataset.panel));
 
@@ -422,13 +443,73 @@ if (typeof document !== 'undefined') {
       dias.length ? h('div', { class: 'dias' }, dias) : h('p', { class: 'vacio' }, 'Sin datos todavía.'));
   }
 
+  // ---------------------------------------------------------------------------------------------------------- vista de metricas
+  // Todo sale de GET /api/metricas (la ruta nueva de la EFT, 2.3): el navegador solo lo muestra, no calcula ningun numero.
+  $('ventana-metricas').addEventListener('change', () => cargarVistaMetricas());
+
+  async function cargarVistaMetricas() {
+    const caja = $('metricas');
+    if (!hayClave()) { caja.replaceChildren(h('p', { class: 'vacio' }, 'Ingresa la clave para ver las métricas.')); return; }
+    const r = await api(`/api/metricas?horas=${$('ventana-metricas').value}`);
+    if (!r.ok) { caja.replaceChildren(cajaError(r)); return; }
+    const m = r.datos;
+    const kpi = (valor, etq, clase) => h('div', { class: `kpi ${clase || ''}` }, h('div', { class: 'valor' }, valor), h('div', { class: 'etq' }, etq));
+    const ms = v => (v === null || v === undefined ? '—' : `${numero(v, 0)} ms`);
+
+    // uso: predicciones por hora, las ultimas 24 horas
+    const maxUso = Math.max(1, ...m.uso_por_hora.map(x => x.predicciones));
+    const total24 = m.uso_por_hora.reduce((suma, x) => suma + x.predicciones, 0);
+    const columnas = m.uso_por_hora.map(x => {
+      const col = h('span', { title: `${x.hora.replace('T', ' ')} · ${x.predicciones} predicciones` });
+      col.style.height = `${Math.max(2, Math.round((90 * x.predicciones) / maxUso))}px`;
+      return h('div', { class: 'dia' }, h('div', { class: 'col' }, col), h('b', {}, numero(x.predicciones)), horaCorta(x.hora));
+    });
+
+    // disponibilidad: cada pieza por separado
+    const piezas = Object.entries(m.disponibilidad.piezas).map(([nombre, p]) => {
+      const clase = claseEstado(p.estado);
+      const icono = clase === 'ok' ? '✔' : clase === 'nulo' ? '–' : clase === 'aviso' ? '!' : '✖';
+      return h('li', {}, h('span', { class: `pieza ${clase}` }, `${icono} ${PIEZAS[nombre] || nombre}`), p.detalle);
+    });
+
+    // errores y respaldo: tres porcentajes
+    const e = m.errores;
+    const fila = (nombre, pct, clase) => {
+      const barra = h('span', { class: clase });
+      barra.style.width = `${Math.min(100, pct)}%`;
+      return h('div', { class: 'barra-fila' }, h('span', {}, nombre), h('div', { class: 'pista' }, barra), h('span', { class: 'n' }, `${numero(pct, 1)} %`));
+    };
+
+    caja.replaceChildren(...sinNulos([
+      h('div', { class: 'kpis' },
+        kpi(numero(total24), 'predicciones en las últimas 24 h'),
+        kpi(ms(m.latencia_ms.p50), 'latencia p50 del dominio'),
+        kpi(ms(m.latencia_ms.p95), 'latencia p95 del dominio'),
+        kpi(`${numero(e.tasa_errores_pct, 2)} %`, 'errores de servidor (5xx)', e.tasa_errores_pct > 0 ? 'aviso' : '')),
+      h('section', { class: 'seccion uso' }, h('h3', { class: 'grupo' }, 'Uso: predicciones por hora (últimas 24 h, hora de Chile)'),
+        h('div', { class: 'dias' }, columnas)),
+      h('section', { class: 'seccion' }, h('h3', { class: 'grupo' }, `Disponibilidad: ${m.disponibilidad.estado}`),
+        h('ul', { class: 'piezas-detalle' }, piezas)),
+      h('section', { class: 'seccion' }, h('h3', { class: 'grupo' }, 'Errores y respaldo'),
+        h('div', { class: 'barras' },
+          fila('Errores 5xx', e.tasa_errores_pct, e.tasa_errores_pct > 0 ? 'peligro' : 'ok'),
+          fila('Por la reserva', e.pct_reserva, e.pct_reserva > 1 ? 'aviso' : 'ok'),
+          fila('Resumen degradado', e.pct_resumen_degradado, e.pct_resumen_degradado > 0 ? 'aviso' : 'ok')),
+        h('p', { class: 'nota' }, `Errores: ${numero(e.errores_5xx)} de ${numero(e.peticiones_predict)} peticiones a POST /api/predict desde ${fechaHora(e.contado_desde)} (se reinicia con el contenedor). La reserva y el resumen degradado se miden sobre la ventana elegida.`)),
+      h('section', { class: 'seccion' }, h('h3', { class: 'grupo' }, 'Modelo en uso'),
+        h('dl', { class: 'modelo' },
+          h('div', {}, h('dt', {}, 'Versión'), h('dd', {}, m.modelo.version || '—')),
+          h('div', {}, h('dt', {}, 'Entrenado el'), h('dd', {}, fechaHora(m.modelo.entrenado_en))))),
+    ]));
+  }
+
   // ------------------------------------------------------------------------------------------------------------- arranque
   actualizarCurl();
   actualizarSalud();
   setInterval(() => { if (!document.hidden) actualizarSalud(); }, 30000);
   setInterval(() => { if (!document.hidden && hayClave()) cargarPanelActivo(); }, 20000);
   const inicial = location.hash.replace('#', '');
-  if (['evaluar', 'revision', 'dashboard'].includes(inicial)) mostrarPestana(inicial);
+  if (['evaluar', 'revision', 'dashboard', 'metricas'].includes(inicial)) mostrarPestana(inicial);
   if (hayClave()) {
     $('estado-clave').textContent = 'Comprobando la clave…';
     verificarClave().then(ok => { if (ok) { cargarEjemplos(); cargarPanelActivo(); } });
