@@ -23,6 +23,7 @@ Rutas internas, que el gateway NO publica: GET y PUT /interno/predicciones/{id}/
 import hmac
 import logging
 import os
+import re
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -41,6 +42,7 @@ from psycopg_pool import ConnectionPool, PoolTimeout
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import cola, reglas, resumen
+from .cortacircuito import CortaCircuito
 
 log = logging.getLogger("dominio")
 
@@ -55,6 +57,8 @@ IA_TIMEOUT = float(os.getenv("IA_TIMEOUT_MS", "100")) / 1000       # RNF3: 100 m
 pool = ConnectionPool(DB_URL, min_size=1, max_size=10, open=False, timeout=2, check=ConnectionPool.check_connection,
                       kwargs={"autocommit": True, "row_factory": dict_row, "connect_timeout": 2})
 cliente_ia = httpx.Client(timeout=IA_TIMEOUT)
+# Cortacircuito hacia el servicio IA: CB_FALLAS fallas seguidas lo abren por CB_ENFRIAMIENTO_S segundos (CB_FALLAS=0 lo desactiva).
+CIRCUITO_IA = CortaCircuito(int(os.getenv("CB_FALLAS", "5")), float(os.getenv("CB_ENFRIAMIENTO_S", "10")))
 
 
 @asynccontextmanager
@@ -153,6 +157,30 @@ def conectar():
     return pool.connection()
 
 
+# Peticiones a POST /api/predict desde que arranco este proceso. De aqui sale la tasa de errores de /api/metricas (EFT, 2.3): los errores
+# de servidor no quedan en la tabla de predicciones (si la API falla, no hay fila), asi que se cuentan al pasar. Se reinicia con el contenedor.
+CONTADORES = {"desde": datetime.now().astimezone(), "predict": 0, "predict_4xx": 0, "predict_5xx": 0}
+
+
+@app.middleware("http")
+async def contar_predict(request, call_next):
+    es_predict = request.method == "POST" and request.url.path == "/api/predict"
+    try:
+        respuesta = await call_next(request)
+    except Exception:
+        if es_predict:
+            CONTADORES["predict"] += 1
+            CONTADORES["predict_5xx"] += 1
+        raise
+    if es_predict:
+        CONTADORES["predict"] += 1
+        if respuesta.status_code >= 500:
+            CONTADORES["predict_5xx"] += 1
+        elif respuesta.status_code >= 400:
+            CONTADORES["predict_4xx"] += 1
+    return respuesta
+
+
 @app.exception_handler(RequestValidationError)
 def entrada_invalida(request, error):
     """422 con el detalle de QUE campo fallo y por que, pero SIN el valor recibido. Pydantic lo incluye por defecto en "input": si
@@ -179,12 +207,17 @@ def health():
     return {"estado": "ok", "servicio": "dominio", "base": "ok"}
 
 
-def pedir_al_modelo(variables: dict, transaccion_id: str) -> dict:
-    """POST /predict pasando por el gateway, con la API key. Lanza excepcion si no responde a tiempo."""
+def _llamar_al_servicio_ia(variables: dict, transaccion_id: str) -> dict:
     r = cliente_ia.post(f"{IA_URL}/predict", json={**variables, "transaccion_id": transaccion_id},
                         headers={"X-API-Key": API_KEY})
     r.raise_for_status()
     return r.json()
+
+
+def pedir_al_modelo(variables: dict, transaccion_id: str) -> dict:
+    """POST /predict pasando por el gateway, con la API key. Lanza excepcion si no responde a tiempo, o CircuitoAbierto de inmediato si el
+    servicio IA fallo varias veces seguidas (optimizacion de la EFT: no se vuelve a pagar el timeout de 100 ms en cada decision)."""
+    return CIRCUITO_IA.llamar(_llamar_al_servicio_ia, variables, transaccion_id)
 
 
 def _evaluar(e: Evaluacion) -> tuple[dict, dict | None]:
@@ -400,25 +433,31 @@ def _pieza_llm() -> dict:
     return {"estado": estado, "detalle": f"ultimos 15 min: {listos} listos y {degradados} degradados"}
 
 
+def _estado_piezas() -> tuple[str, dict]:
+    """El estado de cada pieza y el global. Lo usan /api/health y /api/metricas, para que digan siempre lo mismo."""
+    piezas = {"base": _pieza_base(), "sagemaker": _pieza_sagemaker(), "cola": _pieza_cola(), "llm": _pieza_llm()}
+    if piezas["base"]["estado"] != "ok":
+        return "caido", piezas
+    if all(p["estado"] in ("ok", "sin datos") for p in piezas.values()):
+        return "ok", piezas
+    return "degradado", piezas
+
+
 @app.get("/api/health", tags=["Operacion"], summary="Estado de cada pieza, por separado")
 def salud():
     """Base de datos, endpoint de SageMaker, cola y LLM, cada uno por su lado (EP3, 2.5). Es publica.
     Que el LLM o la cola fallen **no** tumba la prediccion: `estado` pasa a *degradado* y el sistema sigue decidiendo.
     Responde 503 solo si la base esta caida, porque sin ella no se puede registrar ninguna decision (RF7)."""
-    piezas = {"base": _pieza_base(), "sagemaker": _pieza_sagemaker(), "cola": _pieza_cola(), "llm": _pieza_llm()}
-    if piezas["base"]["estado"] != "ok":
-        global_ = "caido"
-    elif all(p["estado"] in ("ok", "sin datos") for p in piezas.values()):
-        global_ = "ok"
-    else:
-        global_ = "degradado"
+    global_, piezas = _estado_piezas()
     return JSONResponse(status_code=503 if global_ == "caido" else 200, content={"estado": global_, "piezas": piezas})
 
 
 @app.get("/api/metricas", tags=["Operacion"], dependencies=[Depends(exigir_clave)], summary="Lo que muestra el dashboard")
 def metricas(horas: int = Query(24, ge=1, le=24 * 30, description="ventana de tiempo, en horas")):
-    """Decisiones evaluadas, su distribucion, que parte salio por la reserva, la latencia del dominio, la tasa de bloqueo por dia
-    (RF12) y el estado de los resumenes del LLM."""
+    """Lo que muestra el dashboard y la vista de metricas (EFT, 2.3): decisiones evaluadas y su distribucion, uso por hora de las ultimas 24 h,
+    disponibilidad de cada pieza, latencia p50 y p95 (y p99), tasa de errores, de reserva y de resumenes degradados, la version del modelo con su
+    fecha de entrenamiento, la tasa de bloqueo por dia (RF12) y el estado de los resumenes del LLM. Todo sale de la tabla de predicciones, del
+    estado de las piezas y de los contadores de la API: nada se inventa en el front."""
     ventana = timedelta(hours=horas)
     with conectar() as con:
         total = uno(con, """SELECT count(*) AS n,
@@ -438,6 +477,17 @@ def metricas(horas: int = Query(24, ge=1, le=24 * 30, description="ventana de ti
                FROM predicciones WHERE creado_en > now() - interval '14 days' GROUP BY 1 ORDER BY 1""").fetchall()
         en_cola = uno(con, "SELECT count(*) AS n FROM predicciones WHERE decision IN ('revisar', 'bloquear') AND creado_en > now() - %s",
                       (ventana,))["n"]
+        # Las 24 horas, aunque alguna no tenga predicciones (cuenta 0): la hora local de Chile, de la mas antigua a la actual.
+        por_hora = con.execute(
+            """SELECT h.hora, COALESCE(c.n, 0) AS n
+               FROM generate_series(date_trunc('hour', now() AT TIME ZONE 'America/Santiago') - interval '23 hours',
+                                    date_trunc('hour', now() AT TIME ZONE 'America/Santiago'), interval '1 hour') AS h(hora)
+               LEFT JOIN (SELECT date_trunc('hour', creado_en AT TIME ZONE 'America/Santiago') AS hora, count(*) AS n
+                          FROM predicciones WHERE creado_en > now() - interval '25 hours' GROUP BY 1) c USING (hora)
+               ORDER BY h.hora""").fetchall()
+        ultima_version = uno(con, """SELECT modelo_version FROM predicciones WHERE modelo_version IS NOT NULL
+                                     ORDER BY creado_en DESC LIMIT 1""")
+    estado_global, piezas = _estado_piezas()
     n_total = total["n"]
     origen = {f["origen"]: f["n"] for f in por_origen}
     redondear = lambda v: None if v is None else round(float(v), 1)  # noqa: E731
@@ -452,7 +502,42 @@ def metricas(horas: int = Query(24, ge=1, le=24 * 30, description="ventana de ti
                              "tasa_bloqueo_pct": round(100 * f["bloqueadas"] / f["evaluadas"], 1)} for f in por_dia],
         "en_cola_de_revision": en_cola,
         "resumenes_llm": {f["llm_estado"]: f["n"] for f in por_llm},
+        "uso_por_hora": [{"hora": f["hora"].strftime("%Y-%m-%dT%H:00"), "predicciones": f["n"]} for f in por_hora],
+        "disponibilidad": {"estado": estado_global, "piezas": {k: {"estado": v["estado"], "detalle": v["detalle"]} for k, v in piezas.items()}},
+        "errores": _errores(n_total, origen, {f["llm_estado"]: f["n"] for f in por_llm}),
+        "modelo": _modelo_en_uso(piezas, ultima_version["modelo_version"] if ultima_version else None),
+        "circuito_ia": CIRCUITO_IA.resumen(),
     }
+
+
+def _errores(evaluadas: int, origen: dict, por_llm: dict) -> dict:
+    """Tasa de errores de POST /api/predict (5xx, desde que arranco el contenedor) y de decisiones por la reserva o con el resumen
+    degradado (esas si salen de la tabla, en la ventana pedida)."""
+    n = CONTADORES["predict"]
+    con_resumen = sum(v for k, v in por_llm.items() if k != "no_aplica")
+    return {
+        "peticiones_predict": n,
+        "errores_5xx": CONTADORES["predict_5xx"],
+        "errores_4xx": CONTADORES["predict_4xx"],
+        "tasa_errores_pct": round(100 * CONTADORES["predict_5xx"] / n, 2) if n else 0.0,
+        "contado_desde": CONTADORES["desde"].isoformat(timespec="seconds"),
+        "pct_reserva": round(100 * origen.get("reserva", 0) / evaluadas, 1) if evaluadas else 0.0,
+        "pct_resumen_degradado": round(100 * por_llm.get("degradado", 0) / con_resumen, 1) if con_resumen else 0.0,
+    }
+
+
+def _modelo_en_uso(piezas: dict, ultima_version: str | None) -> dict:
+    """La version del modelo en uso (la configuracion del endpoint de SageMaker) y su fecha de entrenamiento, que va en el nombre de la
+    version (`randuin-fraude-AAAAMMDD-HHMMSS`, la pone sagemaker/3_endpoint.py al crear la configuracion)."""
+    version = piezas["sagemaker"].get("modelo_version") or ultima_version
+    entrenado = None
+    m = re.search(r"-(\d{8})-(\d{6})$", version or "")
+    if m:
+        try:
+            entrenado = datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M%S").isoformat(timespec="seconds")
+        except ValueError:
+            entrenado = None
+    return {"version": version, "entrenado_en": entrenado}
 
 
 # -------------------------------------------------------------------------------------------- rutas internas (las usa el worker)

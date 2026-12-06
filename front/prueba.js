@@ -35,6 +35,17 @@ caso('una clave que no sirve no se conserva', /guardarClave\(''\);\s*mostrarSesi
 caso('"Salir" borra la clave y vuelve a la entrada', js.includes("$('salir').addEventListener('click', () => cerrarSesion())") && /function cerrarSesion[\s\S]*?guardarClave\(''\)/.test(js));
 caso('un 401 con la sesion abierta devuelve a la entrada', /r\.status === 401 && document\.body\.classList\.contains\('con-sesion'\)\) cerrarSesion\(/.test(js));
 caso('el campo de la clave puede mostrarse y ocultarse (se escribe en un celular)', html.includes('id="ver-clave"') && js.includes("$('clave').type = visible ? 'text' : 'password'"));
+// --------------------------------------------------------------------------------------------------- vista de metricas (EFT, 2.3)
+caso('hay una pestana y un panel de metricas', html.includes('id="tab-metricas"') && html.includes('id="panel-metricas"') && html.includes('id="metricas"'));
+caso('la vista se alimenta de GET /api/metricas: el navegador no calcula ningun numero', /async function cargarVistaMetricas\(\) \{[\s\S]*?api\(`\/api\/metricas\?horas=/.test(js));
+caso('muestra lo que pide la EFT: uso por hora, disponibilidad, latencia p50 y p95, errores y modelo (version y fecha)',
+  ['m.uso_por_hora', 'm.disponibilidad.piezas', 'm.latencia_ms.p50', 'm.latencia_ms.p95', 'e.tasa_errores_pct', 'e.pct_reserva', 'e.pct_resumen_degradado',
+   'm.modelo.version', 'm.modelo.entrenado_en'].every(campo => js.includes(campo)));
+caso('con cuatro pestanas, la barra de abajo reparte el ancho en cuatro', css.includes('grid-template-columns: repeat(4, 1fr); background: var(--tarjeta);'));
+caso('la vista de metricas tambien carga al abrir la pagina con #metricas y cada 20 s', js.includes("'dashboard', 'metricas'].includes(inicial)") && js.includes("if (p === 'metricas') cargarVistaMetricas();"));
+caso('horaCorta saca la hora de una columna del grafico', app.horaCorta('2026-11-22T14:00') === '14' && app.horaCorta('2026-11-22T03:00') === '03');
+caso('claseEstado usa el vocabulario de /api/health', app.claseEstado('ok') === 'ok' && app.claseEstado('sin datos') === 'nulo' && app.claseEstado('degradado') === 'aviso' && app.claseEstado('error') === 'error');
+caso('fechaHora da dd/mm/aaaa hh:mm y no rompe si falta la fecha', app.fechaHora('2026-11-19T17:25:50') === '19/11/2026 17:25' && app.fechaHora(null) === '—' && app.fechaHora('x') === '—');
 caso('explica que el LLM no decide', html.includes('LLM</b> solo redacta') || html.includes('solo redacta'));
 
 // ----------------------------------------------------------------------------------------------------------------- seguridad

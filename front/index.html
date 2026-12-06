@@ -44,6 +44,7 @@
     <button class="pestana" role="tab" id="tab-evaluar" data-panel="evaluar" aria-selected="true" aria-controls="panel-evaluar"><span class="ic" aria-hidden="true">✎</span>Evaluar</button>
     <button class="pestana" role="tab" id="tab-revision" data-panel="revision" aria-selected="false" aria-controls="panel-revision"><span class="ic" aria-hidden="true">☰</span>Revisión</button>
     <button class="pestana" role="tab" id="tab-dashboard" data-panel="dashboard" aria-selected="false" aria-controls="panel-dashboard"><span class="ic" aria-hidden="true">▤</span>Dashboard</button>
+    <button class="pestana" role="tab" id="tab-metricas" data-panel="metricas" aria-selected="false" aria-controls="panel-metricas"><span class="ic" aria-hidden="true">◎</span>Métricas</button>
   </nav>
 
   <!-- ------------------------------------------------------------------------------------------ evaluar una transacción -->
@@ -113,6 +114,20 @@
         </label>
       </div>
       <div id="dashboard"><p class="vacio">Ingresa la clave para ver las métricas.</p></div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------------------------------------- vista de métricas (EFT, 2.3) -->
+  <section class="panel" id="panel-metricas" role="tabpanel" aria-labelledby="tab-metricas" hidden>
+    <div class="tarjeta">
+      <div class="cabecera-panel">
+        <h2>Métricas del sistema</h2>
+        <label class="campo ventana">Ventana
+          <select id="ventana-metricas"><option value="1">última hora</option><option value="24" selected>últimas 24 h</option><option value="168">últimos 7 días</option></select>
+        </label>
+      </div>
+      <p class="nota">Uso, disponibilidad, latencia, errores y modelo en uso. Los números los calcula el sistema (<code>GET /api/metricas</code>); esta pantalla solo los muestra.</p>
+      <div id="metricas"><p class="vacio">Ingresa la clave para ver las métricas.</p></div>
     </div>
   </section>
   </div>

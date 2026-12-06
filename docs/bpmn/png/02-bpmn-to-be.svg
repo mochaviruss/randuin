@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1500" viewBox="0 0 1900 1500"><rect width="1900" height="1500" fill="#FFFFFF"/><text x="24" y="30" font-size="16" font-weight="bold" fill="#1C2430" font-family="Helvetica, Arial, sans-serif">BPMN TO-BE · Decisión de cada pago en Kipu Pagos con Randuin · 02-12-2026 · Versión 1.0</text><rect x="20" y="60" width="1860" height="110" fill="#EEF2F7" stroke="#2B3445" stroke-width="1.6"/>
+<line x1="50" y1="60" x2="50" y2="170" stroke="#2B3445" stroke-width="1.6"/>
+<text transform="translate(35.0,115.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Cliente</text>
+<rect x="20" y="190" width="1860" height="840" fill="#EEF2F7" stroke="#2B3445" stroke-width="1.6"/>
+<line x1="50" y1="190" x2="50" y2="1030" stroke="#2B3445" stroke-width="1.6"/>
+<text transform="translate(35.0,610.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Kipu Pagos</text>
+<rect x="50" y="190" width="1830" height="220" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.2"/>
+<line x1="80" y1="190" x2="80" y2="410" stroke="#2B3445" stroke-width="1.2"/>
+<text transform="translate(65.0,300.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Core de Pagos</text>
+<rect x="50" y="410" width="1830" height="220" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.2"/>
+<line x1="80" y1="410" x2="80" y2="630" stroke="#2B3445" stroke-width="1.2"/>
+<text transform="translate(65.0,520.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Randuin · reglas y decisión</text>
+<rect x="50" y="630" width="1830" height="110" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.2"/>
+<line x1="80" y1="630" x2="80" y2="740" stroke="#2B3445" stroke-width="1.2"/>
+<text transform="translate(58.5,685.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Modelo de IA</text>
+<text transform="translate(71.5,685.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">(SageMaker)</text>
+<rect x="50" y="740" width="1830" height="180" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.2"/>
+<line x1="80" y1="740" x2="80" y2="920" stroke="#2B3445" stroke-width="1.2"/>
+<text transform="translate(65.0,830.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Analista de fraude</text>
+<rect x="50" y="920" width="1830" height="110" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.2"/>
+<line x1="80" y1="920" x2="80" y2="1030" stroke="#2B3445" stroke-width="1.2"/>
+<text transform="translate(58.5,975.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Gerencia de</text>
+<text transform="translate(71.5,975.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Riesgo</text>
+<rect x="20" y="1050" width="1860" height="110" fill="#EEF2F7" stroke="#2B3445" stroke-width="1.6"/>
+<line x1="50" y1="1050" x2="50" y2="1160" stroke="#2B3445" stroke-width="1.6"/>
+<text transform="translate(27.8,1105.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">LLM (API de</text>
+<text transform="translate(42.2,1105.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">NVIDIA)</text>
+<circle cx="105" cy="105" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<rect x="150" y="75" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="210.0" y="109.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Pagar con tarjeta</text>
+<path d="M 120.0,105.0 L 150.0,105.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="150.0,105.0 139.0,110.0 139.0,100.0" fill="#2B3445" stroke="#2B3445"/>
+<circle cx="1500" cy="105" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/><circle cx="1500" cy="105" r="11.5" fill="none" stroke="#2B3445" stroke-width="1.2"/><rect x="1494" y="101" width="12" height="8" fill="none" stroke="#2B3445" stroke-width="1.1"/><path d="M 1494,101 L 1500,106 L 1506,101" fill="none" stroke="#2B3445" stroke-width="1.1"/>
+<text x="1478" y="102.0" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Pago en</text>
+<text x="1478" y="115.5" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">revisión</text>
+<circle cx="1600" cy="105" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/><circle cx="1600" cy="105" r="11.5" fill="none" stroke="#2B3445" stroke-width="1.2"/><rect x="1594" y="101" width="12" height="8" fill="none" stroke="#2B3445" stroke-width="1.1"/><path d="M 1594,101 L 1600,106 L 1606,101" fill="none" stroke="#2B3445" stroke-width="1.1"/>
+<text x="1578" y="102.0" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Compra</text>
+<text x="1578" y="115.5" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">aprobada</text>
+<circle cx="1700" cy="105" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/><circle cx="1700" cy="105" r="11.5" fill="none" stroke="#2B3445" stroke-width="1.2"/><rect x="1694" y="101" width="12" height="8" fill="none" stroke="#2B3445" stroke-width="1.1"/><path d="M 1694,101 L 1700,106 L 1706,101" fill="none" stroke="#2B3445" stroke-width="1.1"/>
+<text x="1678" y="102.0" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Compra</text>
+<text x="1678" y="115.5" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">rechazada</text>
+<rect x="110" y="210" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="170.0" y="237.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Recibir el pedido</text>
+<text x="170.0" y="251.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">de pago</text>
+<rect x="270" y="210" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="330.0" y="237.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Pedir la decisión</text>
+<text x="330.0" y="251.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">a Randuin</text>
+<circle cx="390" cy="240" r="14" fill="#FFFFFF" stroke="#D9822B" stroke-width="1.8"/><circle cx="390" cy="240" r="10.5" fill="none" stroke="#D9822B" stroke-width="1.2"/><path d="M 390,235 L 390,240 L 394,242" fill="none" stroke="#D9822B" stroke-width="1.3"/>
+<text x="408" y="222.0" font-size="10" text-anchor="start" fill="#D9822B" font-family="Helvetica, Arial, sans-serif">150 ms sin respuesta</text>
+<rect x="440" y="270" width="120" height="60" rx="9" fill="#FFF1E0" stroke="#D9822B" stroke-width="1.8" stroke-dasharray="6 3"/>
+<text x="500.0" y="290.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Usar el motor</text>
+<text x="500.0" y="304.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">legado como</text>
+<text x="500.0" y="318.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">respaldo</text>
+<polygon points="1280,278 1302,300 1280,322 1258,300" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<path d="M 1272,292 L 1288,308 M 1288,292 L 1272,308" stroke="#2B3445" stroke-width="2.4"/>
+<text x="1262" y="256.0" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">¿Qué decidió</text>
+<text x="1262" y="269.5" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Randuin?</text>
+<rect x="1340" y="203" width="120" height="50" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="1400.0" y="225.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Dejar el pago en</text>
+<text x="1400.0" y="239.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">revisión</text>
+<circle cx="1500" cy="228" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<rect x="1340" y="275" width="120" height="50" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="1400.0" y="304.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Autorizar el pago</text>
+<circle cx="1600" cy="300" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<rect x="1340" y="347" width="120" height="50" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="1400.0" y="376.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Rechazar el pago</text>
+<circle cx="1700" cy="372" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<rect x="270" y="435" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="330.0" y="448.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Validar la</text>
+<text x="330.0" y="462.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">entrada: se</text>
+<text x="330.0" y="476.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">rechaza el número</text>
+<text x="330.0" y="490.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">de tarjeta</text>
+<polygon points="452,443 474,465 452,487 430,465" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<path d="M 444,457 L 460,473 M 460,457 L 444,473" stroke="#2B3445" stroke-width="2.4"/>
+<text x="452" y="413.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">¿En lista</text>
+<text x="452" y="426.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">negra?</text>
+<rect x="520" y="435" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="580.0" y="448.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Bloquear por</text>
+<text x="580.0" y="462.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">regla, sin</text>
+<text x="580.0" y="476.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">consultar el</text>
+<text x="580.0" y="490.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">modelo</text>
+<rect x="520" y="535" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="580.0" y="555.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Sumar datos del</text>
+<text x="580.0" y="569.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">usuario y del</text>
+<text x="580.0" y="583.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">dispositivo</text>
+<rect x="700" y="535" width="120" height="60" rx="9" fill="#FFF1E0" stroke="#D9822B" stroke-width="1.8" stroke-dasharray="6 3"/>
+<text x="760.0" y="555.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Aplicar la</text>
+<text x="760.0" y="569.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">política de</text>
+<text x="760.0" y="583.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">reserva (reglas)</text>
+<rect x="880" y="535" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="940.0" y="562.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Fijar la decisión</text>
+<text x="940.0" y="576.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">con los umbrales</text>
+<rect x="1060" y="535" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="1120.0" y="548.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Registrar</text>
+<text x="1120.0" y="562.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">decisión, razones</text>
+<text x="1120.0" y="576.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">y versión del</text>
+<text x="1120.0" y="590.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">modelo</text>
+<polygon points="1222,543 1244,565 1222,587 1200,565" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<circle cx="1222" cy="565" r="9" fill="none" stroke="#2B3445" stroke-width="2.4"/>
+<text x="1300" y="603.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">¿Revisar o</text>
+<text x="1300" y="616.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">bloquear?</text>
+<rect x="1640" y="535" width="140" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="1710.0" y="555.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Pedir el resumen</text>
+<text x="1710.0" y="569.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">anonimizado y</text>
+<text x="1710.0" y="583.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">guardarlo</text>
+<circle cx="1710" cy="535" r="14" fill="#FFFFFF" stroke="#D9822B" stroke-width="1.8"/><circle cx="1710" cy="535" r="10.5" fill="none" stroke="#D9822B" stroke-width="1.2"/><path d="M 1710,530 L 1710,535 L 1714,537" fill="none" stroke="#D9822B" stroke-width="1.3"/>
+<text x="1760" y="526.0" font-size="10" text-anchor="middle" fill="#D9822B" font-family="Helvetica, Arial, sans-serif">LLM no responde</text>
+<rect x="1640" y="435" width="140" height="60" rx="9" fill="#FFF1E0" stroke="#D9822B" stroke-width="1.8" stroke-dasharray="6 3"/>
+<text x="1710.0" y="462.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Marcar el resumen</text>
+<text x="1710.0" y="476.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">como degradado</text>
+<circle cx="1830" cy="565" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<text x="1830" y="597.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Resumen</text>
+<text x="1830" y="610.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">guardado</text>
+<circle cx="1580" cy="465" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<text x="1580" y="497.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Sin resumen: el</text>
+<text x="1580" y="510.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">analista usa las</text>
+<text x="1580" y="523.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">razones</text>
+<rect x="700" y="655" width="120" height="70" rx="9" fill="#DCEBFA" stroke="#1168BD" stroke-width="1.8"/>
+<text x="760.0" y="680.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Calcular la</text>
+<text x="760.0" y="694.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">probabilidad y</text>
+<text x="760.0" y="708.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">las razones</text>
+<rect x="708" y="642" width="27.0" height="18" rx="9" fill="#1168BD"/>
+<text x="721.5" y="655" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">IA</text>
+<circle cx="760" cy="655" r="14" fill="#FFFFFF" stroke="#D9822B" stroke-width="1.8"/><circle cx="760" cy="655" r="10.5" fill="none" stroke="#D9822B" stroke-width="1.2"/><path d="M 760,650 L 760,655 L 764,657" fill="none" stroke="#D9822B" stroke-width="1.3"/>
+<text x="655" y="648.0" font-size="10" text-anchor="middle" fill="#D9822B" font-family="Helvetica, Arial, sans-serif">100 ms sin respuesta</text>
+<rect x="1262" y="800" width="120" height="60" rx="9" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.8"/>
+<text x="1322.0" y="820.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Revisar la cola</text>
+<text x="1322.0" y="834.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">priorizada, con</text>
+<text x="1322.0" y="848.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">razones y resumen</text>
+<rect x="1270" y="787" width="27.0" height="18" rx="9" fill="#2E7D32"/>
+<text x="1283.5" y="800" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">C1</text>
+<polygon points="1422,808 1444,830 1422,852 1400,830" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<path d="M 1414,822 L 1430,838 M 1430,822 L 1414,838" stroke="#2B3445" stroke-width="2.4"/>
+<text x="1385" y="893.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">¿Es fraude?</text>
+<rect x="1490" y="770" width="120" height="50" rx="9" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.8"/>
+<text x="1550.0" y="785.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Confirmar el</text>
+<text x="1550.0" y="799.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">bloqueo y</text>
+<text x="1550.0" y="813.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">etiquetar fraude</text>
+<rect x="1490" y="840" width="120" height="50" rx="9" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.8"/>
+<text x="1550.0" y="855.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Liberar el pago y</text>
+<text x="1550.0" y="869.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">etiquetar</text>
+<text x="1550.0" y="883.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">legítimo</text>
+<circle cx="1650" cy="795" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<text x="1650" y="826.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Etiquetado</text>
+<text x="1650" y="839.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">como fraude</text>
+<circle cx="1650" cy="865" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<text x="1650" y="897.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Etiquetado</text>
+<text x="1650" y="910.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">como legítimo</text>
+<circle cx="860" cy="975" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="860" y="1008.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Cambia el</text>
+<text x="860" y="1021.0" font-size="10" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">riesgo</text>
+<rect x="920" y="945" width="120" height="60" rx="9" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.8"/>
+<text x="980.0" y="965.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Ajustar los</text>
+<text x="980.0" y="979.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">umbrales sin</text>
+<text x="980.0" y="993.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">desplegar código</text>
+<rect x="928" y="932" width="27.0" height="18" rx="9" fill="#2E7D32"/>
+<text x="941.5" y="945" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">C2</text>
+<rect x="1100" y="945" width="140" height="60" rx="9" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.8"/>
+<text x="1170.0" y="965.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Revisar métricas y</text>
+<text x="1170.0" y="979.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">falsos positivos cada</text>
+<text x="1170.0" y="993.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">semana</text>
+<rect x="1108" y="932" width="27.0" height="18" rx="9" fill="#2E7D32"/>
+<text x="1121.5" y="945" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">C3</text>
+<circle cx="1290" cy="975" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<rect x="1640" y="1070" width="140" height="60" rx="9" fill="#E8F0FE" stroke="#1168BD" stroke-width="1.8"/>
+<text x="1710.0" y="1097.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Redactar el resumen</text>
+<text x="1710.0" y="1111.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">en lenguaje común</text>
+<rect x="1648" y="1057" width="33.5" height="18" rx="9" fill="#1168BD"/>
+<text x="1664.75" y="1070" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">LLM</text>
+<path d="M 190.0,135.0 L 190.0,210.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="190.0,210.0 185.0,199.0 195.0,199.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="190" cy="135" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<rect x="161.5" y="165.5" width="57.0" height="28.0" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="190" y="176.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Pedido de</text>
+<text x="190" y="189.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">pago</text>
+<path d="M 230.0,240.0 L 270.0,240.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="270.0,240.0 259.0,245.0 259.0,235.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 330.0,270.0 L 330.0,435.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="330.0,435.0 325.0,424.0 335.0,424.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 402.0,240.0 L 420.0,240.0 L 420.0,300.0 L 440.0,300.0" fill="none" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="7 3"/><polygon points="440.0,300.0 429.0,305.0 429.0,295.0" fill="#D9822B" stroke="#D9822B"/>
+<path d="M 560.0,300.0 L 1258.0,300.0" fill="none" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="7 3"/><polygon points="1258.0,300.0 1247.0,305.0 1247.0,295.0" fill="#D9822B" stroke="#D9822B"/>
+<rect x="826.1" y="279.5" width="147.8" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="900" y="290.0" font-size="10.5" text-anchor="middle" fill="#D9822B" font-family="Helvetica, Arial, sans-serif">Decisión del motor legado</text>
+<path d="M 390.0,465.0 L 430.0,465.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="430.0,465.0 419.0,470.0 419.0,460.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 474.0,465.0 L 520.0,465.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="520.0,465.0 509.0,470.0 509.0,460.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="488.3" y="444.5" width="17.3" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="497" y="455.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Sí</text>
+<path d="M 640.0,465.0 L 1120.0,465.0 L 1120.0,535.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1120.0,535.0 1115.0,524.0 1125.0,524.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 452.0,487.0 L 452.0,565.0 L 520.0,565.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="520.0,565.0 509.0,570.0 509.0,560.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="461.3" y="544.5" width="17.3" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="470" y="555.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">No</text>
+<path d="M 580.0,595.0 L 580.0,690.0 L 700.0,690.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="700.0,690.0 689.0,695.0 689.0,685.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 760.0,641.0 L 760.0,595.0" fill="none" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="7 3"/><polygon points="760.0,595.0 765.0,606.0 755.0,606.0" fill="#D9822B" stroke="#D9822B"/>
+<path d="M 820.0,690.0 L 940.0,690.0 L 940.0,595.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="940.0,595.0 945.0,606.0 935.0,606.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 820.0,565.0 L 880.0,565.0" fill="none" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="7 3"/><polygon points="880.0,565.0 869.0,570.0 869.0,560.0" fill="#D9822B" stroke="#D9822B"/>
+<path d="M 1000.0,565.0 L 1060.0,565.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1060.0,565.0 1049.0,570.0 1049.0,560.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1180.0,565.0 L 1200.0,565.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1200.0,565.0 1189.0,570.0 1189.0,560.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1222.0,543.0 L 1222.0,300.0 L 1258.0,300.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1258.0,300.0 1247.0,305.0 1247.0,295.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="1199.2" y="349.5" width="45.7" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1222" y="360.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Siempre</text>
+<path d="M 1244.0,565.0 L 1640.0,565.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1640.0,565.0 1629.0,570.0 1629.0,560.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="1317.9" y="544.5" width="244.1" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1440" y="555.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Si es revisar o bloquear: pedir el resumen</text>
+<path d="M 1222.0,587.0 L 1222.0,830.0 L 1262.0,830.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1262.0,830.0 1251.0,835.0 1251.0,825.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="1148.1" y="689.5" width="147.8" height="28.0" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1222" y="700.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Si es revisar o bloquear:</text>
+<text x="1222" y="713.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">a la cola</text>
+<path d="M 1280.0,278.0 L 1280.0,228.0 L 1340.0,228.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1340.0,228.0 1329.0,233.0 1329.0,223.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="1282.2" y="206.5" width="45.7" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1305" y="217.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Revisar</text>
+<path d="M 1302.0,300.0 L 1340.0,300.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1340.0,300.0 1329.0,305.0 1329.0,295.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="1299.2" y="279.5" width="45.7" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1322" y="290.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Aprobar</text>
+<path d="M 1280.0,322.0 L 1280.0,372.0 L 1340.0,372.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1340.0,372.0 1329.0,377.0 1329.0,367.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="1279.3" y="377.5" width="51.4" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1305" y="388.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Bloquear</text>
+<path d="M 1460.0,228.0 L 1484.0,228.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1484.0,228.0 1473.0,233.0 1473.0,223.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1460.0,300.0 L 1584.0,300.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1584.0,300.0 1573.0,305.0 1573.0,295.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1460.0,372.0 L 1684.0,372.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1684.0,372.0 1673.0,377.0 1673.0,367.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1500.0,212.0 L 1500.0,122.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="1500.0,122.0 1505.0,133.0 1495.0,133.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="1500" cy="212" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<path d="M 1600.0,284.0 L 1600.0,122.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="1600.0,122.0 1605.0,133.0 1595.0,133.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="1600" cy="284" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<path d="M 1700.0,356.0 L 1700.0,122.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="1700.0,122.0 1705.0,133.0 1695.0,133.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="1700" cy="356" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<path d="M 1710.0,595.0 L 1710.0,1070.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="1710.0,1070.0 1705.0,1059.0 1715.0,1059.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="1710" cy="595" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<rect x="1663.0" y="649.5" width="74.0" height="55.0" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1700" y="660.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Pide el</text>
+<text x="1700" y="673.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">resumen, sin</text>
+<text x="1700" y="687.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">datos</text>
+<text x="1700" y="700.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">personales</text>
+<path d="M 1760.0,1070.0 L 1760.0,595.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="1760.0,595.0 1765.0,606.0 1755.0,606.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="1760" cy="1070" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<rect x="1764.3" y="709.5" width="51.4" height="28.0" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1790" y="720.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Devuelve</text>
+<text x="1790" y="733.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">el texto</text>
+<path d="M 1780.0,565.0 L 1814.0,565.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1814.0,565.0 1803.0,570.0 1803.0,560.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1710.0,521.0 L 1710.0,495.0" fill="none" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="7 3"/><polygon points="1710.0,495.0 1715.0,506.0 1705.0,506.0" fill="#D9822B" stroke="#D9822B"/>
+<path d="M 1640.0,465.0 L 1596.0,465.0" fill="none" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="7 3"/><polygon points="1596.0,465.0 1607.0,460.0 1607.0,470.0" fill="#D9822B" stroke="#D9822B"/>
+<path d="M 1382.0,830.0 L 1400.0,830.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1400.0,830.0 1389.0,835.0 1389.0,825.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1422.0,808.0 L 1422.0,795.0 L 1490.0,795.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1490.0,795.0 1479.0,800.0 1479.0,790.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="1443.3" y="774.5" width="17.3" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1452" y="785.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Sí</text>
+<path d="M 1422.0,852.0 L 1422.0,865.0 L 1490.0,865.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1490.0,865.0 1479.0,870.0 1479.0,860.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="1443.3" y="869.5" width="17.3" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1452" y="880.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">No</text>
+<path d="M 1610.0,795.0 L 1634.0,795.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1634.0,795.0 1623.0,800.0 1623.0,790.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1610.0,865.0 L 1634.0,865.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1634.0,865.0 1623.0,870.0 1623.0,860.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 876.0,975.0 L 920.0,975.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="920.0,975.0 909.0,980.0 909.0,970.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1040.0,975.0 L 1100.0,975.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1100.0,975.0 1089.0,980.0 1089.0,970.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 1240.0,975.0 L 1274.0,975.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="1274.0,975.0 1263.0,980.0 1263.0,970.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 980.0,945.0 L 980.0,597.0" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="2 4"/><polygon points="980.0,597.0 985.0,608.0 975.0,608.0" fill="#2E7D32" stroke="#2E7D32"/>
+<rect x="984.5" y="829.5" width="91.1" height="28.0" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1030" y="840.0" font-size="10.5" text-anchor="middle" fill="#2E7D32" font-family="Helvetica, Arial, sans-serif">Umbrales 0,30 y</text>
+<text x="1030" y="853.5" font-size="10.5" text-anchor="middle" fill="#2E7D32" font-family="Helvetica, Arial, sans-serif">0,70</text>
+<circle cx="698" cy="722" r="11" fill="#2E7D32"/><text x="698" y="726.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">1</text>
+<circle cx="1172" cy="548" r="11" fill="#2E7D32"/><text x="1172" y="552.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">2</text>
+<circle cx="1260" cy="814" r="11" fill="#2E7D32"/><text x="1260" y="818.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">3</text>
+<circle cx="698" cy="548" r="11" fill="#2E7D32"/><text x="698" y="552.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">4</text>
+<circle cx="1488" cy="782" r="11" fill="#2E7D32"/><text x="1488" y="786.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">6</text>
+<circle cx="1038" cy="548" r="11" fill="#2E7D32"/><text x="1038" y="552.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">5</text>
+<circle cx="1038" cy="958" r="11" fill="#2E7D32"/><text x="1038" y="962.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">5</text>
+<text x="24" y="1195.0" font-size="12.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Leyenda</text>
+<rect x="24" y="1205" width="34" height="16" rx="4" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.6"/>
+<text x="70" y="1217" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Tarea</text>
+<rect x="24" y="1226" width="34" height="16" rx="4" fill="#DCEBFA" stroke="#1168BD" stroke-width="1.6"/>
+<text x="70" y="1238" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Donde decide el modelo (insignia IA); el LLM solo redacta (insignia LLM)</text>
+<rect x="24" y="1247" width="34" height="16" rx="4" fill="#FFF1E0" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text x="70" y="1259" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Camino de falla: reserva, respaldo, resumen degradado</text>
+<rect x="24" y="1268" width="34" height="16" rx="4" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.6"/>
+<text x="70" y="1280" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Control humano: C1 analista decide, C2 Riesgo fija umbrales, C3 Riesgo revisa métricas</text>
+<circle cx="41" cy="1297" r="8" fill="#fff" stroke="#D9822B" stroke-width="1.6"/><path d="M 41,1293 L 41,1297 L 44,1299" fill="none" stroke="#D9822B" stroke-width="1.2"/>
+<text x="70" y="1301" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Temporizador de borde: si no responde a tiempo, sale por el camino de falla</text>
+<path d="M 24 1318 L 58 1318" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="7 3"/><polygon points="58,1318 48,1313 48,1323" fill="#D9822B"/>
+<text x="70" y="1322" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Flujo de falla</text>
+<path d="M 24 1339 L 58 1339" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="58,1339 48,1334 48,1344" fill="#fff" stroke="#2B3445"/>
+<text x="70" y="1343" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Flujo de mensaje (entre pools)</text>
+<path d="M 24 1360 L 58 1360" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="2 4"/>
+<text x="70" y="1364" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Dato de configuración: los umbrales no están en el código</text>
+<circle cx="41" cy="1381" r="9" fill="#2E7D32"/>
+<text x="70" y="1385" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Responde al punto de dolor N del AS-IS</text>
+<text x="900" y="1230.0" font-size="11.5" text-anchor="start" fill="#33475B" font-family="Helvetica, Arial, sans-serif">El modelo decide en un solo lugar: calcula la probabilidad y las razones. El LLM solo redacta, después de la</text>
+<text x="900" y="1244.5" font-size="11.5" text-anchor="start" fill="#33475B" font-family="Helvetica, Arial, sans-serif">decisión, y no decide nada.</text>
+<text x="900" y="1275.0" font-size="11.5" text-anchor="start" fill="#33475B" font-family="Helvetica, Arial, sans-serif">Si el modelo no responde en 100 ms o Randuin no responde en 150 ms, el cliente igual recibe respuesta: reglas de</text>
+<text x="900" y="1289.5" font-size="11.5" text-anchor="start" fill="#33475B" font-family="Helvetica, Arial, sans-serif">reserva o motor legado.</text></svg>

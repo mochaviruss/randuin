@@ -1,10 +1,11 @@
-# Pipeline de gateway, front, dominio y carga-datos (EP3, 2.6). Mismo patron del L4, sin el deploy por SSH:
-# primero las pruebas (incluidas las de la seccion 4.3 del enunciado) y, solo si pasan (needs:), la construccion
-# y publicacion de las imagenes. El microservicio de IA tiene su propio workflow: servicio-ia.yml.
+# Pipeline de gateway, front, dominio, worker y carga-datos. Tres etapas visibles: test (las pruebas, incluidas las de la seccion 4.3 de EP3
+# y las de la EFT), build (las imagenes) y deploy a la EC2 por SSH (EFT, 2.4). Cada etapa solo corre si la anterior paso (needs:).
+# El microservicio de IA tiene su propio workflow: servicio-ia.yml.
 #
 #   Pull request hacia dev o main -> pruebas + build de las imagenes, SIN publicar
 #   Push a main (merge desde dev) -> lo mismo y publica en GHCR con los tags sha-xxxxxxx y latest
-#   Tag ep3                       -> lo mismo y publica con el tag ep3 (el que usa el compose.yaml en la EC2)
+#   Tag ep3 o eft                 -> lo mismo y publica con ese tag (el que usa el compose.yaml en la EC2)
+#   Push o tag (no en un PR)      -> ademas despliega en la EC2, si esta encendida (ver el job deploy)
 name: ci
 
 on:
@@ -12,7 +13,7 @@ on:
     branches: [dev, main]
   push:
     branches: [main]
-    tags: [ep3]
+    tags: [ep3, eft]
 
 permissions:
   contents: read
@@ -88,7 +89,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      # Tags (sha, latest, ep3) y la etiqueta org.opencontainers.image.revision con el commit (IE10).
+      # Tags (sha, latest, ep3, eft) y la etiqueta org.opencontainers.image.revision con el commit (IE10).
       - name: Tags y etiquetas
         id: meta
         uses: docker/metadata-action@v5
@@ -106,3 +107,97 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+  # 3. Deploy a la EC2 (EFT, 2.4): las tres etapas son build (imagenes), test (pruebas) y deploy. Solo corre en un push a main o al poner
+  #    el tag, nunca en un pull request. Entra por SSH con una llave que sirve SOLO para esto (no es la del Learner Lab).
+  #    La EC2 del laboratorio no esta siempre encendida: si no responde, este paso avisa y termina en verde ("deploy omitido") para no
+  #    frenar a nadie. Para el deploy real, se enciende la EC2 y se vuelve a correr el workflow (Re-run all jobs).
+  #    Secretos del repositorio:  EC2_HOST (la IP elastica), EC2_USER (ubuntu), EC2_SSH_KEY (la llave privada de deploy)
+  #                               y, opcional, EC2_KNOWN_HOSTS (la huella de la EC2: sin ella se toma al conectar)
+  #                               y CLAVE_API_PRUEBA (la clave de la API, para la prueba 8 contra la URL publica).
+  #    Variable del repositorio:  URL_PUBLICA (la URL HTTPS del sistema), para la verificacion de despues.
+  deploy:
+    needs: imagenes
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-ec2
+      cancel-in-progress: false         # dos deploys seguidos no se pisan: el segundo espera
+    env:
+      EC2_HOST: ${{ secrets.EC2_HOST }}
+      EC2_USER: ${{ secrets.EC2_USER }}
+      EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+      EC2_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
+      URL_PUBLICA: ${{ vars.URL_PUBLICA }}
+      CLAVE_API_PRUEBA: ${{ secrets.CLAVE_API_PRUEBA }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar que se puede desplegar (secretos y EC2 encendida)
+        id: alcance
+        run: |
+          if [ -z "$EC2_HOST" ] || [ -z "$EC2_USER" ] || [ -z "$EC2_SSH_KEY" ]; then
+            echo "::warning title=Deploy omitido::Faltan los secretos EC2_HOST, EC2_USER y EC2_SSH_KEY del repositorio."
+            echo "- Deploy omitido: faltan los secretos EC2_HOST, EC2_USER y EC2_SSH_KEY." >> "$GITHUB_STEP_SUMMARY"
+            echo "desplegar=no" >> "$GITHUB_OUTPUT"
+          elif timeout 15 bash -c "exec 3<>/dev/tcp/$EC2_HOST/22" 2>/dev/null; then
+            echo "desplegar=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=Deploy omitido::La EC2 no responde por SSH (apagada o con el puerto 22 cerrado). Cuando este encendida, vuelve a correr este workflow con Re-run all jobs."
+            echo "- Deploy omitido: la EC2 no responde por SSH. Enciendela y corre Re-run all jobs." >> "$GITHUB_STEP_SUMMARY"
+            echo "desplegar=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar la llave SSH
+        if: steps.alcance.outputs.desplegar == 'si'
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$EC2_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$EC2_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -T 10 -H "$EC2_HOST" > ~/.ssh/known_hosts
+          fi
+
+      - name: Desplegar en la EC2 (git, docker compose pull y up)
+        if: steps.alcance.outputs.desplegar == 'si'
+        env:
+          TAG_IMAGENES: ${{ github.ref_type == 'tag' && github.ref_name || 'latest' }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          # El codigo de la EC2 (compose.yaml, scripts) queda en el commit que se esta desplegando, y las imagenes en su tag.
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$EC2_USER@$EC2_HOST" \
+            "set -euo pipefail; cd ~/randuin && git fetch --tags origin && git checkout -f -B main $COMMIT && ./scripts/desplegar.sh $TAG_IMAGENES"
+          echo "- Desplegado en la EC2: commit ${COMMIT::7}, imagenes :$TAG_IMAGENES." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verificar el sistema desplegado (por la URL publica)
+        if: steps.alcance.outputs.desplegar == 'si' && env.URL_PUBLICA != ''
+        run: |
+          code=000
+          for _ in 1 2 3 4 5 6 7 8; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL_PUBLICA/api/health" || true)
+            [ "$code" = 200 ] && break
+            sleep 10
+          done
+          [ "$code" = 200 ] || { echo "GET /api/health respondio $code (se esperaba 200)"; exit 1; }
+          sin_clave=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL_PUBLICA/api/predict" -H 'Content-Type: application/json' -d '{}')
+          [ "$sin_clave" = 401 ] || { echo "POST /api/predict sin clave respondio $sin_clave (se esperaba 401)"; exit 1; }
+          echo "- Verificado por la URL publica: /api/health 200 y /api/predict sin clave 401." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Prueba 8 de la EFT: las pruebas 1, 3 y 7 contra la URL publica (y contra el origen)"
+        if: steps.alcance.outputs.desplegar == 'si' && env.URL_PUBLICA != '' && env.CLAVE_API_PRUEBA != ''
+        run: |
+          # Mismo resultado por la URL publica que por el origen (el Caddy de la EC2, por sslip.io).
+          origen="https://$(echo "$EC2_HOST" | tr . -).sslip.io"
+          export URL_ORIGEN="$origen"
+          pip install -q pytest
+          python -m pytest -q pruebas/test_url_publica.py
+          echo "- Prueba 8: las pruebas 1, 3 y 7 pasan por la URL publica y por el origen." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Aviso si falta la clave o la URL de la prueba 8
+        if: steps.alcance.outputs.desplegar == 'si' && (env.URL_PUBLICA == '' || env.CLAVE_API_PRUEBA == '')
+        run: echo "::warning title=Prueba 8 omitida::Faltan la variable URL_PUBLICA o el secreto CLAVE_API_PRUEBA del repositorio."
+
+      - name: Borrar la llave del ejecutor
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
