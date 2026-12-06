@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="860" viewBox="0 0 1720 860"><rect width="1720" height="860" fill="#FFFFFF"/><text x="24" y="30" font-size="16" font-weight="bold" fill="#1C2430" font-family="Helvetica, Arial, sans-serif">BPMN AS-IS · Decisión de cada pago en Kipu Pagos con el motor de reglas legado · 02-12-2026 · Versión 1.0</text><rect x="20" y="60" width="1060" height="110" fill="#EEF2F7" stroke="#2B3445" stroke-width="1.6"/>
+<line x1="50" y1="60" x2="50" y2="170" stroke="#2B3445" stroke-width="1.6"/>
+<text transform="translate(35.0,115.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Cliente</text>
+<rect x="20" y="190" width="1060" height="470" fill="#EEF2F7" stroke="#2B3445" stroke-width="1.6"/>
+<line x1="50" y1="190" x2="50" y2="660" stroke="#2B3445" stroke-width="1.6"/>
+<text transform="translate(35.0,425.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Kipu Pagos</text>
+<rect x="50" y="190" width="1030" height="150" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.2"/>
+<line x1="80" y1="190" x2="80" y2="340" stroke="#2B3445" stroke-width="1.2"/>
+<text transform="translate(65.0,265.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Core de Pagos</text>
+<rect x="50" y="340" width="1030" height="140" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.2"/>
+<line x1="80" y1="340" x2="80" y2="480" stroke="#2B3445" stroke-width="1.2"/>
+<text transform="translate(58.5,410.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Motor de reglas legado</text>
+<text transform="translate(71.5,410.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">(Java)</text>
+<rect x="50" y="480" width="1030" height="180" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.2"/>
+<line x1="80" y1="480" x2="80" y2="660" stroke="#2B3445" stroke-width="1.2"/>
+<text transform="translate(65.0,570.0) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Analista de fraude</text>
+<circle cx="105" cy="105" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<rect x="150" y="75" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="210.0" y="109.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Pagar con tarjeta</text>
+<path d="M 120.0,105.0 L 150.0,105.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="150.0,105.0 139.0,110.0 139.0,100.0" fill="#2B3445" stroke="#2B3445"/>
+<circle cx="700" cy="105" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/><circle cx="700" cy="105" r="11.5" fill="none" stroke="#2B3445" stroke-width="1.2"/><rect x="694" y="101" width="12" height="8" fill="none" stroke="#2B3445" stroke-width="1.1"/><path d="M 694,101 L 700,106 L 706,101" fill="none" stroke="#2B3445" stroke-width="1.1"/>
+<text x="678" y="102.0" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Compra</text>
+<text x="678" y="115.5" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">aprobada</text>
+<circle cx="920" cy="105" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/><circle cx="920" cy="105" r="11.5" fill="none" stroke="#2B3445" stroke-width="1.2"/><rect x="914" y="101" width="12" height="8" fill="none" stroke="#2B3445" stroke-width="1.1"/><path d="M 914,101 L 920,106 L 926,101" fill="none" stroke="#2B3445" stroke-width="1.1"/>
+<text x="898" y="102.0" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Compra</text>
+<text x="898" y="115.5" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">rechazada</text>
+<circle cx="1040" cy="105" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/><circle cx="1040" cy="105" r="11.5" fill="none" stroke="#2B3445" stroke-width="1.2"/><rect x="1034" y="101" width="12" height="8" fill="none" stroke="#2B3445" stroke-width="1.1"/><path d="M 1034,101 L 1040,106 L 1046,101" fill="none" stroke="#2B3445" stroke-width="1.1"/>
+<text x="1018" y="102.0" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Pago</text>
+<text x="1018" y="115.5" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">liberado,</text>
+<text x="1018" y="129.0" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">horas</text>
+<text x="1018" y="142.5" font-size="10.5" text-anchor="end" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">después</text>
+<rect x="110" y="215" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="170.0" y="242.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Recibir el pedido</text>
+<text x="170.0" y="256.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">de pago</text>
+<rect x="270" y="215" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="330.0" y="242.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Pedir la decisión</text>
+<text x="330.0" y="256.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">al motor legado</text>
+<rect x="520" y="215" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="580.0" y="249.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Autorizar el pago</text>
+<circle cx="700" cy="245" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<rect x="760" y="215" width="120" height="60" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="820.0" y="249.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Rechazar el pago</text>
+<circle cx="920" cy="245" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<rect x="270" y="380" width="120" height="60" rx="9" fill="#FDECEC" stroke="#C62828" stroke-width="1.8"/>
+<text x="330.0" y="400.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Evaluar con</text>
+<text x="330.0" y="414.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">reglas fijas</text>
+<text x="330.0" y="428.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">(Java)</text>
+<polygon points="452,388 474,410 452,432 430,410" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<path d="M 444,402 L 460,418 M 460,402 L 444,418" stroke="#2B3445" stroke-width="2.4"/>
+<text x="452" y="456.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">¿Alguna regla</text>
+<text x="452" y="469.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">marcó?</text>
+<rect x="520" y="380" width="120" height="60" rx="9" fill="#FDECEC" stroke="#C62828" stroke-width="1.8"/>
+<text x="580.0" y="407.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Bloquear la</text>
+<text x="580.0" y="421.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">transacción</text>
+<rect x="520" y="520" width="120" height="60" rx="9" fill="#FDECEC" stroke="#C62828" stroke-width="1.8"/>
+<text x="580.0" y="540.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Revisar el caso a</text>
+<text x="580.0" y="554.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">mano, sin razones</text>
+<text x="580.0" y="568.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">ni prioridad</text>
+<polygon points="722,528 744,550 722,572 700,550" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<path d="M 714,542 L 730,558 M 730,542 L 714,558" stroke="#2B3445" stroke-width="2.4"/>
+<text x="676" y="600.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">¿Es fraude?</text>
+<rect x="800" y="490" width="120" height="50" rx="9" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.8"/>
+<text x="860.0" y="512.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Confirmar el</text>
+<text x="860.0" y="526.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">bloqueo</text>
+<rect x="800" y="580" width="120" height="50" rx="9" fill="#FDECEC" stroke="#C62828" stroke-width="1.8"/>
+<text x="860.0" y="602.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">Liberar el pago y</text>
+<text x="860.0" y="616.0" text-anchor="middle" font-size="11" fill="#111" font-family="Helvetica, Arial, sans-serif">llamar al cliente</text>
+<circle cx="980" cy="515" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<text x="1010" y="548.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Bloqueo</text>
+<text x="1010" y="561.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">confirmado</text>
+<circle cx="980" cy="605" r="15" fill="#FFFFFF" stroke="#2B3445" stroke-width="4.5"/>
+<path d="M 190.0,135.0 L 190.0,215.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="190.0,215.0 185.0,204.0 195.0,204.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="190" cy="135" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<rect x="161.5" y="169.5" width="57.0" height="28.0" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="190" y="180.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Pedido de</text>
+<text x="190" y="193.5" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">pago</text>
+<path d="M 230.0,245.0 L 270.0,245.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="270.0,245.0 259.0,250.0 259.0,240.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 330.0,275.0 L 330.0,380.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="330.0,380.0 325.0,369.0 335.0,369.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 390.0,410.0 L 430.0,410.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="430.0,410.0 419.0,415.0 419.0,405.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 452.0,388.0 L 452.0,245.0 L 520.0,245.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="520.0,245.0 509.0,250.0 509.0,240.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="443.3" y="319.5" width="17.3" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="452" y="330.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">No</text>
+<path d="M 640.0,245.0 L 684.0,245.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="684.0,245.0 673.0,250.0 673.0,240.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 700.0,229.0 L 700.0,122.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="700.0,122.0 705.0,133.0 695.0,133.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="700" cy="229" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<path d="M 474.0,410.0 L 520.0,410.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="520.0,410.0 509.0,415.0 509.0,405.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="488.3" y="389.5" width="17.3" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="497" y="400.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Sí</text>
+<path d="M 640.0,410.0 L 820.0,410.0 L 820.0,275.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="820.0,275.0 825.0,286.0 815.0,286.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 880.0,245.0 L 904.0,245.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="904.0,245.0 893.0,250.0 893.0,240.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 920.0,229.0 L 920.0,122.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="920.0,122.0 925.0,133.0 915.0,133.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="920" cy="229" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<path d="M 580.0,440.0 L 580.0,520.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="580.0,520.0 575.0,509.0 585.0,509.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 640.0,550.0 L 700.0,550.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="700.0,550.0 689.0,555.0 689.0,545.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 722.0,528.0 L 722.0,515.0 L 800.0,515.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="800.0,515.0 789.0,520.0 789.0,510.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="751.3" y="494.5" width="17.3" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="760" y="505.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Sí</text>
+<path d="M 722.0,572.0 L 722.0,605.0 L 800.0,605.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="800.0,605.0 789.0,610.0 789.0,600.0" fill="#2B3445" stroke="#2B3445"/>
+<rect x="751.3" y="607.5" width="17.3" height="14.5" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="760" y="618.0" font-size="10.5" text-anchor="middle" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">No</text>
+<path d="M 920.0,515.0 L 964.0,515.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="964.0,515.0 953.0,520.0 953.0,510.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 920.0,605.0 L 964.0,605.0" fill="none" stroke="#2B3445" stroke-width="1.6"/><polygon points="964.0,605.0 953.0,610.0 953.0,600.0" fill="#2B3445" stroke="#2B3445"/>
+<path d="M 996.0,605.0 L 1040.0,605.0 L 1040.0,122.0" fill="none" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="1040.0,122.0 1045.0,133.0 1035.0,133.0" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/><circle cx="996" cy="605" r="3.5" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.4"/>
+<circle cx="388" cy="382" r="11" fill="#C62828"/><text x="388" y="386.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">1</text>
+<circle cx="638" cy="382" r="11" fill="#C62828"/><text x="638" y="386.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">2</text>
+<circle cx="638" cy="522" r="11" fill="#C62828"/><text x="638" y="526.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">3</text>
+<circle cx="918" cy="582" r="11" fill="#C62828"/><text x="918" y="586.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">4</text>
+<circle cx="272" cy="382" r="11" fill="#C62828"/><text x="272" y="386.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">5</text>
+<circle cx="878" cy="492" r="11" fill="#C62828"/><text x="878" y="496.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">6</text>
+<rect x="1110" y="60" width="590" height="600" fill="#FFF8F8" stroke="#C62828" stroke-width="1.4"/>
+<text x="1124" y="84.0" font-size="13.5" text-anchor="start" fill="#C62828" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Puntos de dolor del proceso de hoy</text>
+<circle cx="1134" cy="114" r="11" fill="#C62828"/><text x="1134" y="118.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">1</text>
+<text x="1156" y="118.0" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Reglas fijas: 40 % de los bloqueos son falsos positivos y el motor tarda p99 210</text>
+<text x="1156" y="132.5" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">ms (la meta es p99 &lt; 100 ms).</text>
+<circle cx="1134" cy="171.0" r="11" fill="#C62828"/><text x="1134" y="175.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">2</text>
+<text x="1156" y="175.0" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Bloquea sin dar razón: 460 clientes legítimos bloqueados cada día, sobre 200.000</text>
+<text x="1156" y="189.5" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">transacciones diarias.</text>
+<circle cx="1134" cy="228.0" r="11" fill="#C62828"/><text x="1134" y="232.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">3</text>
+<text x="1156" y="232.0" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">La cola de revisión no tiene prioridad ni razones: 6 analistas, de 08:00 a</text>
+<text x="1156" y="246.5" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">22:00, abren caso por caso.</text>
+<circle cx="1134" cy="285.0" r="11" fill="#C62828"/><text x="1134" y="289.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">4</text>
+<text x="1156" y="289.0" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">El cliente bueno espera horas y reclama. Los falsos positivos cuestan USD 1,16 M</text>
+<text x="1156" y="303.5" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">al año, más del doble que el fraude (USD 0,5 M).</text>
+<circle cx="1134" cy="342.0" r="11" fill="#C62828"/><text x="1134" y="346.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">5</text>
+<text x="1156" y="346.0" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Reglas y umbrales viven dentro del código Java: cambiarlos exige desplegar, y</text>
+<text x="1156" y="360.5" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">nadie puede reconstruir por qué se decidió algo.</text>
+<circle cx="1134" cy="399.0" r="11" fill="#C62828"/><text x="1134" y="403.5" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">6</text>
+<text x="1156" y="403.0" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Lo que el analista resuelve no vuelve al motor: el sistema no aprende de sus</text>
+<text x="1156" y="417.5" font-size="11.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">propios errores.</text>
+<text x="1124" y="640.0" font-size="10" text-anchor="start" fill="#5A6678" font-family="Helvetica, Arial, sans-serif">Las cifras son las del enunciado del caso; los pasos son los del motor legado y la cola de analistas.</text>
+<text x="24" y="700.0" font-size="12.5" text-anchor="start" fill="#2B3445" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Leyenda</text>
+<rect x="24" y="710" width="34" height="16" rx="4" fill="#FFFFFF" stroke="#2B3445" stroke-width="1.6"/>
+<text x="70" y="722" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Tarea</text>
+<rect x="24" y="731" width="34" height="16" rx="4" fill="#FDECEC" stroke="#C62828" stroke-width="1.6"/>
+<text x="70" y="743" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Tarea con un punto de dolor</text>
+<path d="M 24 760 L 58 760" stroke="#2B3445" stroke-width="1.6"/><polygon points="58,760 48,755 48,765" fill="#2B3445"/>
+<text x="70" y="764" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Flujo de secuencia</text>
+<path d="M 24 781 L 58 781" stroke="#2B3445" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="58,781 48,776 48,786" fill="#fff" stroke="#2B3445"/>
+<text x="70" y="785" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Flujo de mensaje (entre pools)</text>
+<circle cx="41" cy="802" r="9" fill="#C62828"/>
+<text x="70" y="806" font-size="11" fill="#2B3445" font-family="Helvetica, Arial, sans-serif">Punto de dolor numerado</text></svg>
